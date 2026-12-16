@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriela | Pacotes de fotos e vídeos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f8;color:#23212b;font:15px system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #eee}
+nav,main{max-width:960px;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+nav{height:70px}
+strong{font-size:26px;letter-spacing:-1.5px;color:#ef602a}
+main{align-items:start;gap:24px;margin-top:60px;margin-bottom:60px}
+article,section{background:white;border:1px solid #e8e6eb;border-radius:21px;overflow:hidden;box-shadow:0 7px 25px #39223706}
+article{flex:1}
+section{width:49%;padding:28px}
+.cover{height:230px;background:center top / cover no-repeat url("images/fundo.png")}
+.bio{padding:0 26px 26px}
+.avatar{position:relative;margin-top:-54px;width:106px;height:106px;border-radius:50%;border:5px solid white;overflow:hidden;background:center 20% / cover no-repeat url("images/logo.png")}
+h1,h2{font-size:23px;letter-spacing:-.7px;margin:12px 0 3px}
+h2{margin-top:0}
+p,small{color:#706c77;line-height:1.6;margin:0}
+hr{border:0;border-top:1px solid #eee;margin:22px 0}
+label,.total{display:flex;align-items:center;gap:10px}
+label b{white-space:nowrap}
+label{cursor:pointer;border:1px solid #dddbe1;border-radius:13px;margin-top:13px;padding:17px 12px}
+label:has(:checked){background:#fff6f1;border-color:#ff7039;box-shadow:inset 0 0 0 1px #ff7039}
+input[type="radio"]{accent-color:#e85520;width:17px;height:17px}
+b,output{margin-left:auto;font-weight:650}
+output{font-size:21px}
+button{width:100%;padding:15px;background:#ed5921;color:white;border:none;border-radius:30px;font:650 16px system-ui;cursor:pointer;margin:21px 0 10px;transition:background .2s}
+button:hover{background:#cb4212}
+button:disabled{background:#ccc;cursor:not-allowed}
+small{display:block;text-align:center}
+[hidden]{display:none}
+
+/* Campo de texto */
+.field-label{display:block;font-weight:600;font-size:14px;color:#23212b;margin-bottom:8px}
+.field-input{width:100%;padding:14px 16px;border:1px solid #dddbe1;border-radius:13px;font:15px system-ui,sans-serif;color:#23212b;outline:none;transition:border-color .2s}
+.field-input:focus{border-color:#ff7039;box-shadow:0 0 0 1px #ff7039}
+.field-hint{color:#706c77;font-size:13px;margin-top:8px}
+.field-erro{color:#e85520;font-size:13px;margin-top:6px}
+
+/* QR Code */
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.qr-wrap img{width:200px;height:200px;border-radius:12px;border:1px solid #eee}
+.copiar-btn{width:100%;padding:13px;background:#f3f2f5;color:#23212b;border:1px solid #dddbe1;border-radius:30px;font:600 14px system-ui;cursor:pointer;margin:0;transition:background .2s}
+.copiar-btn:hover{background:#e8e6eb}
+.pix-valor{font-size:28px;font-weight:700;color:#23212b;letter-spacing:-1px}
+.aguardando{display:flex;align-items:center;gap:8px;color:#706c77;font-size:13px;justify-content:center}
+.spinner{width:16px;height:16px;border:2px solid #dddbe1;border-top-color:#ed5921;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Tela de sucesso */
+.sucesso-icon{font-size:56px;text-align:center;margin-bottom:8px}
+.sucesso-titulo{font-size:22px;font-weight:700;text-align:center;color:#23212b;margin:0 0 8px}
+.sucesso-sub{text-align:center;color:#706c77;line-height:1.6}
+
+@media(max-width:720px){
+  main{display:grid;margin:20px auto 40px;grid-template-columns:100%;max-width:500px;gap:15px;padding:0 12px}
+  section{width:100%;padding:20px}
+  .cover{height:150px}
+  nav{height:58px}
+}
+</style>
+
+<header><nav><strong>Privacy</strong></nav></header>
+
+<main>
+  <!-- Card da Gabriela (fica em todas as telas) -->
+  <article>
+    <div class="cover"></div>
+    <div class="bio">
+      <div class="avatar"></div>
+      <h1>Anna Camargo</h1>
+      <p><a href="https://www.instagram.com/pv.annacamargo/" target="_blank" rel="noopener noreferrer">@pv.annacamargo ↗</a></p>
+      <hr>
+      <b>Fotos e vídeos</b>
+      <p>Escolha um pacote e receba o conteúdo na hora.</p>
+    </div>
+  </article>
+
+  <!-- TELA 1: Escolha do pacote -->
+  <section id="tela-planos">
+    <h2>Escolha seu pacote</h2>
+    <p>Compra única, sem mensalidade</p>
+    <label><input type="radio" name="plano" value="1000" checked>10 fotos e 1 vídeo<b>R$ 10,00</b></label>
+    <label><input type="radio" name="plano" value="2000">20 fotos e 3 vídeos<b>R$ 20,00</b></label>
+    <label><input type="radio" name="plano" value="4000">50 fotos e 10 vídeos<b>R$ 40,00</b></label>
+    <hr>
+    <div class="total">Total <output>R$ 10,00</output></div>
+    <button id="btn-comprar">Efetuar compra</button>
+    <small>Acesso imediato.</small>
+  </section>
+
+  <!-- TELA 2: CPF -->
+  <section id="tela-cpf" hidden>
+    <h2>Identificação</h2>
+    <p>Informe seu CPF para continuar</p>
+    <hr>
+    <label class="field-label" for="cpf">CPF</label>
+    <input class="field-input" type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" autocomplete="off">
+    <p class="field-hint">Seus dados estão protegidos e não serão compartilhados.</p>
+    <p class="field-erro" id="cpf-erro" hidden></p>
+    <button id="btn-continuar">Continuar</button>
+  </section>
+
+  <!-- TELA 3: QR Code PIX -->
+  <section id="tela-pix" hidden>
+    <h2>Pague com PIX</h2>
+    <p>Escaneie o QR Code ou copie o código</p>
+    <hr>
+    <div class="qr-wrap">
+      <div class="pix-valor" id="pix-valor"></div>
+      <img id="qr-img" src="" alt="QR Code PIX">
+      <button class="copiar-btn" id="btn-copiar">📋 Copiar código PIX</button>
+      <div class="aguardando">
+        <div class="spinner"></div>
+        <span>Aguardando pagamento...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 4: Sucesso -->
+  <section id="tela-sucesso" hidden>
+    <div style="padding:20px 0">
+      <div class="sucesso-icon">✅</div>
+      <p class="sucesso-titulo">Pagamento aprovado!</p>
+      <p class="sucesso-sub">Seu conteúdo já está disponível.<br>Obrigada pela compra! 💖</p>
+      <button onclick="location.reload()" style="margin-top:28px">Voltar ao início</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  // — Atualiza total ao trocar plano —
+  const totalEl = document.querySelector('output')
+  const labels = { '1000':'R$ 10,00', '2000':'R$ 20,00', '4000':'R$ 40,00' }
+  function atualizar(){
+    const v = document.querySelector('input[name="plano"]:checked').value
+    totalEl.value = labels[v]
+  }
+  document.addEventListener('change', atualizar)
+  atualizar()
+
+  // — Troca de telas —
+  function mostrar(id){
+    ['tela-planos','tela-cpf','tela-pix','tela-sucesso'].forEach(t=>{
+      document.getElementById(t).hidden = t !== id
+    })
+  }
+
+  // — Tela 1 → 2 —
+  document.getElementById('btn-comprar').onclick = () => mostrar('tela-cpf')
+
+  // — Máscara CPF —
+  const cpfInput = document.getElementById('cpf')
+  cpfInput.addEventListener('input', () => {
+    let v = cpfInput.value.replace(/\D/g,'').slice(0,11)
+    if(v.length>9)      v=v.replace(/^(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4')
+    else if(v.length>6) v=v.replace(/^(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3')
+    else if(v.length>3) v=v.replace(/^(\d{3})(\d{1,3})/,'$1.$2')
+    cpfInput.value = v
+  })
+
+  // — Validação CPF —
+  function cpfValido(cpf){
+    cpf=cpf.replace(/\D/g,'')
+    if(cpf.length!==11||/^(\d)\1+$/.test(cpf)) return false
+    let s=0
+    for(let i=0;i<9;i++) s+=+cpf[i]*(10-i)
+    let r=(s*10)%11; if(r===10||r===11) r=0
+    if(r!==+cpf[9]) return false
+    s=0
+    for(let i=0;i<10;i++) s+=+cpf[i]*(11-i)
+    r=(s*10)%11; if(r===10||r===11) r=0
+    return r===+cpf[10]
+  }
+
+  // — Tela 2 → 3: gera cobrança —
+  let cobrancaId = null
+  let pollingTimer = null
+  let copyPasteCode = ''
+
+  document.getElementById('btn-continuar').onclick = async () => {
+    const erroEl = document.getElementById('cpf-erro')
+    const btn = document.getElementById('btn-continuar')
+
+    erroEl.hidden = true
+    cpfInput.style.borderColor = ''
+
+    if(!cpfValido(cpfInput.value)){
+      erroEl.textContent = 'CPF inválido. Verifique e tente novamente.'
+      erroEl.hidden = false
+      cpfInput.style.borderColor = '#e85520'
+      return
+    }
+
+    btn.disabled = true
+    btn.textContent = 'Gerando PIX...'
+
+    const valor = document.querySelector('input[name="plano"]:checked').value
+    const descricao = document.querySelector('input[name="plano"]:checked').closest('label').childNodes[1].textContent.trim()
+
+    try {
+      const resp = await fetch('/api/criar-cobranca', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cpf: cpfInput.value, valor: parseInt(valor), descricao })
+      })
+
+      const data = await resp.json()
+
+      if(!resp.ok){
+        erroEl.textContent = data.error || 'Erro ao gerar PIX. Tente novamente.'
+        erroEl.hidden = false
+        btn.disabled = false
+        btn.textContent = 'Continuar'
+        return
+      }
+
+      cobrancaId = data.id
+      copyPasteCode = data.copyPaste
+
+      // Monta tela do QR Code
+      document.getElementById('pix-valor').textContent = labels[valor]
+      document.getElementById('qr-img').src = 'data:image/png;base64,' + data.qrCodeBase64
+      mostrar('tela-pix')
+
+      // Inicia polling de status
+      iniciarPolling()
+
+    } catch(e) {
+      erroEl.textContent = 'Erro de conexão. Verifique sua internet e tente novamente.'
+      erroEl.hidden = false
+      btn.disabled = false
+      btn.textContent = 'Continuar'
+    }
+  }
+
+  // — Copiar código PIX —
+  document.getElementById('btn-copiar').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(copyPasteCode)
+      const btn = document.getElementById('btn-copiar')
+      btn.textContent = '✅ Copiado!'
+      setTimeout(()=>{ btn.textContent = '📋 Copiar código PIX' }, 2500)
+    } catch(e) {}
+  }
+
+  // — Polling: consulta status a cada 3s —
+  function iniciarPolling(){
+    pollingTimer = setInterval(async () => {
+      try {
+        const resp = await fetch('/api/status?id=' + cobrancaId)
+        const data = await resp.json()
+        if(data.status === 'approved' || data.status === 'paid'){
+          clearInterval(pollingTimer)
+          mostrar('tela-sucesso')
+        }
+      } catch(e) {}
+    }, 3000)
+  }
+</script>
+</html>
